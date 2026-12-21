@@ -16,7 +16,7 @@ async function main() {
   const user = await User.findOneAndUpdate(
     { email: email.toLowerCase() },
     { role: 'admin' },
-    { new: true }
+    { returnDocument: 'after' }
   );
 
   if (!user) {

@@ -77,7 +77,7 @@ async function requestClosure(req, res) {
   const updated = await Account.findOneAndUpdate(
     { _id: account._id, status: 'Active', balance: 0 },
     { status: 'PendingClosure' },
-    { new: true }
+    { returnDocument: 'after' }
   );
   if (!updated) return res.status(409).json({ message: 'Account changed, please retry' });
   res.json(updated);
@@ -98,7 +98,7 @@ async function approveClosure(req, res) {
   const closed = await Account.findOneAndUpdate(
     { _id: account._id, status: 'PendingClosure', balance: 0 },
     { status: 'Closed' },
-    { new: true }
+    { returnDocument: 'after' }
   );
   if (!closed) return res.status(409).json({ message: 'Account changed, please retry' });
   res.json(closed);
@@ -113,7 +113,7 @@ async function rejectClosure(req, res) {
   const reopened = await Account.findOneAndUpdate(
     { _id: account._id, status: 'PendingClosure' },
     { status: 'Active' },
-    { new: true }
+    { returnDocument: 'after' }
   );
   if (!reopened) return res.status(409).json({ message: 'Account changed, please retry' });
   res.json(reopened);

@@ -16,10 +16,10 @@ A full-stack banking app: accounts, instant transfers, loans with real EMI sched
 ![Server tests](https://img.shields.io/badge/server%20tests-108%20passing-12b886?logo=jest&logoColor=white)
 ![Client tests](https://img.shields.io/badge/client%20tests-28%20passing-12b886?logo=vitest&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-20232a?logo=react&logoColor=61dafb)
-![Node](https://img.shields.io/badge/Node.js-18%2B-339933?logo=nodedotjs&logoColor=white)
+![Node](https://img.shields.io/badge/Node.js-22.24%2B%20%7C%2024.24%2B-339933?logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose%208-47A248?logo=mongodb&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose%209-47A248?logo=mongodb&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
 ![QA](https://img.shields.io/badge/QA-live--tested%20%26%20hardened-12b886)
 
 [Features](#-features) · [Screenshots](#-screenshots) · [Architecture](#-architecture) · [Quick start](#-quick-start) · [API](#-api-overview) · [Testing](#-testing) · [Security](#-security) · [Roadmap](#-roadmap)
@@ -134,7 +134,7 @@ Money moves are single-document atomic updates with compensating writes (no mult
 
 ## 🚀 Quick start
 
-**Prerequisites:** Node.js 18+, and a MongoDB (local `mongod` or an Atlas connection string).
+**Prerequisites:** Node.js 22.24+, 24.24+ or 26.15.1+ (earlier releases have known security flaws), and a MongoDB (local `mongod` or an Atlas connection string).
 
 ```bash
 # 1. API

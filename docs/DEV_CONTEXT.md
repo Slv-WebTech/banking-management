@@ -109,6 +109,6 @@ cd client && npm run build    # production build to client/dist
 Not set up — see [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Environment Requirements
-- Node.js 18+
+- Node.js 22.24+, 24.24+ or 26.15.1+
 - MongoDB reachable via `MONGO_URI` for running the *app* (the automated test suite needs no external MongoDB — `mongodb-memory-server` handles that itself, downloading a binary on first run if not already cached).
 - `server/.env` and `client/.env` populated from their `.env.example` files (gitignored — a fresh clone needs to recreate them).
