@@ -102,7 +102,7 @@ async function approveLoan(req, res) {
       reviewedBy: req.user._id,
       reviewedAt: new Date(),
     },
-    { new: true }
+    { returnDocument: 'after' }
   );
   if (!claimed) {
     return res.status(409).json({ message: 'Loan was already reviewed' });
@@ -121,7 +121,7 @@ async function approveLoan(req, res) {
   const disbursed = await Account.findOneAndUpdate(
     { _id: loan.disbursalAccount, status: 'Active' },
     adjustBalance(loan.principal),
-    { new: true }
+    { returnDocument: 'after', updatePipeline: true }
   );
   if (!disbursed) {
     await revertClaim();
@@ -138,7 +138,7 @@ async function approveLoan(req, res) {
       description: `Loan disbursement (${loan._id})`,
     });
   } catch (err) {
-    await Account.findByIdAndUpdate(disbursed._id, adjustBalance(-loan.principal));
+    await Account.findByIdAndUpdate(disbursed._id, adjustBalance(-loan.principal), { updatePipeline: true });
     await revertClaim();
     throw err;
   }
@@ -161,7 +161,7 @@ async function rejectLoan(req, res) {
   const rejected = await Loan.findOneAndUpdate(
     { _id: loan._id, status: 'Pending' },
     { status: 'Rejected', reviewedBy: req.user._id, reviewedAt: new Date(), reviewNote: reviewNote || undefined },
-    { new: true }
+    { returnDocument: 'after' }
   );
   if (!rejected) return res.status(409).json({ message: 'Loan was already reviewed' });
 
@@ -203,7 +203,7 @@ async function payInstallment(req, res) {
   const claimed = await Loan.findOneAndUpdate(
     { _id: loan._id, status: 'Approved', schedule: { $elemMatch: { installmentNumber: number, status: 'Due' } } },
     { $set: { 'schedule.$.status': 'Paid', 'schedule.$.paidAt': new Date() } },
-    { new: true }
+    { returnDocument: 'after' }
   );
   if (!claimed) {
     return res.status(409).json({ message: 'Installment was already paid' });
@@ -218,7 +218,7 @@ async function payInstallment(req, res) {
   const debited = await Account.findOneAndUpdate(
     { _id: account._id, status: 'Active', balance: { $gte: dueInstallment.amount } },
     adjustBalance(-dueInstallment.amount),
-    { new: true }
+    { returnDocument: 'after', updatePipeline: true }
   );
   if (!debited) {
     await unclaim();
@@ -239,7 +239,7 @@ async function payInstallment(req, res) {
       description: `Loan EMI #${number} (${loan._id})`,
     });
   } catch (err) {
-    await Account.findByIdAndUpdate(debited._id, adjustBalance(dueInstallment.amount));
+    await Account.findByIdAndUpdate(debited._id, adjustBalance(dueInstallment.amount), { updatePipeline: true });
     await unclaim();
     if (err.code === 11000 && clientRef) {
       const existing = await Transaction.findOne({ clientRef, account: account._id });

@@ -31,7 +31,7 @@ async function updateUserStatus(req, res) {
   if (req.params.id === req.user._id.toString()) {
     return res.status(400).json({ message: 'You cannot change your own status' });
   }
-  const user = await User.findByIdAndUpdate(req.params.id, { status }, { new: true });
+  const user = await User.findByIdAndUpdate(req.params.id, { status }, { returnDocument: 'after' });
   if (!user) return res.status(404).json({ message: 'User not found' });
   console.log(`[audit] admin ${req.user._id} set status of ${user._id} to ${status}`);
   res.json(user);
@@ -45,7 +45,7 @@ async function updateUserRole(req, res) {
   if (req.params.id === req.user._id.toString()) {
     return res.status(400).json({ message: 'You cannot change your own role' });
   }
-  const user = await User.findByIdAndUpdate(req.params.id, { role }, { new: true });
+  const user = await User.findByIdAndUpdate(req.params.id, { role }, { returnDocument: 'after' });
   if (user) console.log(`[audit] admin ${req.user._id} set role of ${user._id} to ${role}`);
   if (!user) return res.status(404).json({ message: 'User not found' });
   res.json(user);

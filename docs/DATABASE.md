@@ -1,6 +1,6 @@
 # Database
 
-MongoDB via Mongoose 8. Four collections, defined in `server/models/` (`Loan` added 2026-08-22).
+MongoDB via Mongoose 9. Four collections, defined in `server/models/` (`Loan` added 2026-08-22).
 
 ## `User` (`models/User.js`)
 | Field | Type | Notes |

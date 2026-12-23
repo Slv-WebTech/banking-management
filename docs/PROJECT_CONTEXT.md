@@ -32,9 +32,9 @@ Shipped a working **core MVP** first (auth → accounts → transfers → histor
 ## Technology Stack
 | Layer | Choice | Why |
 |---|---|---|
-| Frontend | React 18 + Vite 5, React Router 6 | Fast dev server, minimal config, standard SPA routing. Plain CSS design-token system (no UI framework) as of the 2026-08-22 redesign. |
+| Frontend | React 18 + Vite 6, React Router 7 | Fast dev server, minimal config, standard SPA routing. Plain CSS design-token system (no UI framework) as of the 2026-08-22 redesign. |
 | Backend | Node.js + Express 4 | Matches project brief, simple REST API |
-| Database | MongoDB + Mongoose 8 | User chose MongoDB over PostgreSQL for faster iteration on a portfolio project (see [DECISIONS.md](DECISIONS.md)) |
+| Database | MongoDB + Mongoose 9 | User chose MongoDB over PostgreSQL for faster iteration on a portfolio project (see [DECISIONS.md](DECISIONS.md)) |
 | Auth | JWT (`jsonwebtoken`) + `bcryptjs` | Stateless auth matching the project brief |
 | Security | `helmet`, `cors`, `express-rate-limit`, `express-mongo-sanitize`, `express-validator` | Baseline hardening for a financial-data app |
 | Testing | Jest + Supertest + `mongodb-memory-server` (backend), Vitest + React Testing Library (frontend) | Added 2026-08-17; see [TESTING.md](TESTING.md) |

@@ -37,7 +37,7 @@ async function transferFunds(req, res) {
   const debitedSource = await Account.findOneAndUpdate(
     { _id: source._id, status: 'Active', balance: { $gte: numericAmount } },
     adjustBalance(-numericAmount),
-    { new: true }
+    { returnDocument: 'after', updatePipeline: true }
   );
   if (!debitedSource) {
     return res
@@ -48,11 +48,11 @@ async function transferFunds(req, res) {
   const creditedDestination = await Account.findOneAndUpdate(
     { _id: destination._id, status: 'Active' },
     adjustBalance(numericAmount),
-    { new: true }
+    { returnDocument: 'after', updatePipeline: true }
   );
   if (!creditedDestination) {
     // Compensate: refund the source account since the credit leg failed.
-    await Account.findByIdAndUpdate(source._id, adjustBalance(numericAmount));
+    await Account.findByIdAndUpdate(source._id, adjustBalance(numericAmount), { updatePipeline: true });
     return res.status(409).json({ message: 'Recipient account became unavailable, transfer reverted' });
   }
 
@@ -87,8 +87,8 @@ async function transferFunds(req, res) {
   } catch (err) {
     // The ledger write failed after balances moved: put the money back so
     // balances never drift from the ledger.
-    await Account.findByIdAndUpdate(source._id, adjustBalance(numericAmount));
-    await Account.findByIdAndUpdate(destination._id, adjustBalance(-numericAmount));
+    await Account.findByIdAndUpdate(source._id, adjustBalance(numericAmount), { updatePipeline: true });
+    await Account.findByIdAndUpdate(destination._id, adjustBalance(-numericAmount), { updatePipeline: true });
     if (err.code === 11000 && clientRef) {
       const existing = await Transaction.findOne({ clientRef, account: source._id });
       if (existing) return res.status(200).json({ message: 'Transfer already processed', transaction: existing });
@@ -124,7 +124,7 @@ async function depositFunds(req, res) {
   const creditedAccount = await Account.findOneAndUpdate(
     { _id: account._id, status: 'Active' },
     adjustBalance(numericAmount),
-    { new: true }
+    { returnDocument: 'after', updatePipeline: true }
   );
   if (!creditedAccount) {
     return res.status(400).json({ message: 'Account is not active' });
@@ -144,7 +144,7 @@ async function depositFunds(req, res) {
       description: description || 'Deposit',
     });
   } catch (err) {
-    await Account.findByIdAndUpdate(account._id, adjustBalance(-numericAmount));
+    await Account.findByIdAndUpdate(account._id, adjustBalance(-numericAmount), { updatePipeline: true });
     if (err.code === 11000 && clientRef) {
       const existing = await Transaction.findOne({ clientRef, account: account._id });
       if (existing) return res.status(200).json({ message: 'Deposit already processed', transaction: existing });
